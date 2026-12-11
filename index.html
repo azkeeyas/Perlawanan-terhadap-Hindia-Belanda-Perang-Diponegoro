@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perang Diponegoro (1825–1830) — Perlawanan Rakyat Jawa</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --crimson: #8b1e1e;
+      --dark-earth: #110c09;
+      --card-bg: rgba(24, 17, 13, 0.88);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--dark-earth);
+      color: #ede6dc;
+      overflow-x: hidden;
+    }
+
+    .font-cinzel { font-family: 'Cinzel', serif; }
+    .font-decorative { font-family: 'Cinzel Decorative', serif; }
+
+    /* Latar Belakang Foto Perang Beranimasi */
+    .war-bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .war-bg-photo {
+      width: 100%;
+      height: 100%;
+      /* Ganti URL di bawah dengan link gambar perang lo atau file lokal misal: url('bg-perang.jpg') */
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/e/ee/Bestorming_van_Pleret.jpg');
+      background-size: cover;
+      background-position: center;
+      filter: sepia(35%) contrast(1.08) brightness(0.65);
+      animation: warPanZoom 28s ease-in-out infinite alternate;
+    }
+
+    .war-bg-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 30%, rgba(120, 35, 15, 0.22), rgba(14, 9, 6, 0.88) 75%);
+    }
+
+    @keyframes warPanZoom {
+      0% {
+        transform: scale(1.02) translate3d(-1.5%, -1%, 0);
+      }
+      50% {
+        transform: scale(1.1) translate3d(1.5%, 1%, 0);
+      }
+      100% {
+        transform: scale(1.05) translate3d(-0.5%, 1.5%, 0);
+      }
+    }
+
+    /* Motif Batik Parang */
+    .batik-border {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(212, 175, 55, 0.25) 0px,
+        rgba(212, 175, 55, 0.25) 6px,
+        transparent 6px,
+        transparent 14px,
+        rgba(139, 30, 30, 0.38) 14px,
+        rgba(139, 30, 30, 0.38) 20px,
+        transparent 20px,
+        transparent 28px
+      );
+    }
+
+    /* Frame Kolonial-Nusantara */
+    .war-frame {
+      position: relative;
+      background: var(--card-bg);
+      border: 1.5px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.78), inset 0 0 30px rgba(212, 175, 55, 0.05);
+      backdrop-filter: blur(8px);
+    }
+
+    .war-frame::before,
+    .war-frame::after {
+      content: "";
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-color: var(--gold);
+      border-style: solid;
+      pointer-events: none;
+    }
+    .war-frame::before { top: -4px; left: -4px; border-width: 3px 0 0 3px; }
+    .war-frame::after { bottom: -4px; right: -4px; border-width: 0 3px 3px 0; }
+
+    /* Intro Sinematik Gerbang Terbelah */
+    #intro-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .curtain-panel {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50.5%;
+      background: radial-gradient(circle at center, #26140c 0%, #0d0805 100%);
+      transition: transform 1.25s cubic-bezier(0.77, 0, 0.175, 1);
+      z-index: 1;
+    }
+    .curtain-left { left: 0; border-right: 1px solid rgba(212, 175, 55, 0.45); }
+    .curtain-right { right: 0; border-left: 1px solid rgba(212, 175, 55, 0.45); }
+
+    #intro-screen.opened .curtain-left { transform: translateX(-102%); }
+    #intro-screen.opened .curtain-right { transform: translateX(102%); }
+    #intro-screen.opened #intro-canvas,
+    #intro-screen.opened .intro-content {
+      opacity: 0;
+      transform: scale(1.06);
+      transition: opacity 0.65s ease, transform 0.8s ease;
+    }
+
+    #intro-canvas {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .intro-content {
+      position: relative;
+      z-index: 3;
+    }
+
+    /* Animasi Garis Keris & Tombak SVG */
+    .draw-blade {
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: drawStroke 2s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.2s;
+    }
+    @keyframes drawStroke {
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Animasi Judul Shimmer */
+    .gold-shimmer {
+      background: linear-gradient(90deg, #b88924 0%, #fff0b3 45%, #d4af37 65%, #9e7218 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerText 4.5s linear infinite;
+    }
+    @keyframes shimmerText {
+      to { background-position: 220% center; }
+    }
+
+    .fade-up-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: fadeUpReveal 0.9s ease forwards;
+    }
+    @keyframes fadeUpReveal {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Efek Animasi Foto Tokoh (Ken Burns) */
+    @keyframes kenBurnsSlow {
+      0% { transform: scale(1) translate(0, 0); }
+      50% { transform: scale(1.08) translate(-1.5%, -1%); }
+      100% { transform: scale(1) translate(0, 0); }
+    }
+    .portrait-animate { animation: kenBurnsSlow 14s ease-in-out infinite; }
+
+    /* Hotspot Lukisan */
+    .hotspot-dot {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      background: rgba(212, 175, 55, 0.92);
+      border: 2px solid #fff;
+      color: #110c09;
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.75);
+      animation: pulseRing 2s infinite;
+      transition: transform 0.2s ease;
+    }
+    .hotspot-dot:hover, .hotspot-dot.active {
+      transform: translate(-50%, -50%) scale(1.22);
+      background: #8b1e1e;
+      color: #f3e5ab;
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.75); }
+      70% { box-shadow: 0 0 0 14px rgba(212, 175, 55, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-600 selection:text-white">
+
+  <!-- ==================== LATAR BELAKANG FOTO PERANG BERANIMASI ==================== -->
+  <div class="war-bg-layer" aria-hidden="true">
+    <div class="war-bg-photo"></div>
+    <div class="war-bg-overlay"></div>
+  </div>
+
+  <!-- ==================== WELCOME SCREEN: PERANG JAWA + KAPAL BERGERAK ==================== -->
+<div id="intro-screen" class="fixed inset-0 z-[9999] flex items-center justify-center overflow-hidden bg-[#120905] transition-opacity duration-700">
+  <!-- Latar gradasi cokelat gelap & cahaya hangat di tengah -->
+  <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,#3a1d0e_0%,#1c0e07_52%,#0c0603_100%)]"></div>
+
+  <!-- Garis vertikal tipis di tengah layar (seperti di screenshot) -->
+  <div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-px bg-gradient-to-b from-amber-400/35 via-amber-400/20 to-transparent pointer-events-none z-[4]"></div>
+
+  <!-- Wadah Sparkles Emas -->
+  <div id="css-sparks-container" aria-hidden="true" class="fixed inset-0 z-[15] pointer-events-none overflow-hidden"></div>
+
+  <!-- Lautan & Ombak Gelap di Bagian Bawah -->
+  <div class="absolute inset-x-0 bottom-0 h-36 sm:h-44 z-[8] overflow-hidden pointer-events-none">
+    <div class="wave-layer wave-back"></div>
+    <div class="wave-layer wave-front"></div>
+  </div>
+
+  <!-- Kapal Layar Klasik Bergerak di Kanan Bawah -->
+  <div class="ship-voyage-wrapper absolute right-[3%] sm:right-[7%] bottom-10 sm:bottom-14 z-[12] pointer-events-none">
+    <div class="ship-bobbing">
+      <svg viewBox="0 0 420 300" class="w-64 sm:w-80 md:w-[370px] h-auto drop-shadow-[0_18px_28px_rgba(0,0,0,0.9)]">
+        <defs>
+          <linearGradient id="sailLight" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f5e6c4" />
+            <stop offset="60%" stop-color="#d4b075" />
+            <stop offset="100%" stop-color="#8c5a2b" />
+          </linearGradient>
+          <linearGradient id="sailRed" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#9e2a22" />
+            <stop offset="100%" stop-color="#4a100c" />
+          </linearGradient>
+          <linearGradient id="hullWood" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#8f5b28" />
+            <stop offset="45%" stop-color="#522e12" />
+            <stop offset="100%" stop-color="#241206" />
+          </linearGradient>
+        </defs>
+
+        <!-- Tali-temali tiang (Rigging) -->
+        <g stroke="#a87e46" stroke-width="1" opacity="0.55">
+          <line x1="215" y1="36" x2="88" y2="195" />
+          <line x1="215" y1="36" x2="345" y2="205" />
+          <line x1="152" y1="68" x2="72" y2="195" />
+          <line x1="278" y1="64" x2="352" y2="205" />
+          <line x1="152" y1="115" x2="278" y2="115" />
+        </g>
+
+        <!-- Tiang Layar -->
+        <line x1="152" y1="64" x2="152" y2="215" stroke="#5c3818" stroke-width="4.5" />
+        <line x1="215" y1="34" x2="215" y2="218" stroke="#6e431d" stroke-width="5.5" />
+        <line x1="278" y1="60" x2="278" y2="214" stroke="#5c3818" stroke-width="4" />
+
+        <!-- Tiang Haluan (Bowsprit) -->
+        <line x1="108" y1="202" x2="42" y2="174" stroke="#7a4b21" stroke-width="4.5" stroke-linecap="round" />
+
+        <!-- Bendera Merah-Emas Berkibar di Puncak Tiang Utama -->
+        <path class="flag-flutter" d="M215,34 Q242,27 265,36 Q282,42 296,35 Q278,49 258,45 Q238,41 215,47 Z" fill="url(#sailRed)" stroke="#d4af37" stroke-width="0.9" />
+
+        <!-- Layar Segitiga Depan (Jib Sails) -->
+        <path class="sail-flutter" d="M148,74 Q96,125 56,176 Q104,174 146,168 Z" fill="url(#sailLight)" opacity="0.92" />
+        <path class="sail-flutter" d="M148,108 Q106,148 80,188 Q118,186 148,182 Z" fill="url(#sailRed)" opacity="0.88" />
+
+        <!-- Layar Tiang Depan (Foremast) -->
+        <path class="sail-flutter" d="M122,74 Q152,70 182,74 Q174,104 180,126 Q150,121 118,126 Q125,102 122,74 Z" fill="url(#sailLight)" />
+        <path class="sail-flutter" d="M114,132 Q152,127 188,132 Q178,164 186,188 Q150,181 110,188 Q119,162 114,132 Z" fill="url(#sailLight)" opacity="0.95" />
+
+        <!-- Layar Tiang Utama (Mainmast) -->
+        <path class="sail-flutter" d="M184,48 Q215,43 246,48 Q238,76 244,98 Q215,93 182,98 Q189,74 184,48 Z" fill="url(#sailLight)" />
+        <path class="sail-flutter" d="M178,104 Q215,99 254,104 Q244,134 252,156 Q215,149 175,156 Q184,132 178,104 Z" fill="url(#sailLight)" />
+        <path class="sail-flutter" d="M174,160 Q215,155 258,160 Q248,184 254,202 Q215,195 170,202 Q179,182 174,160 Z" fill="url(#sailRed)" opacity="0.9" />
+
+        <!-- Layar Tiang Belakang (Mizzenmast) -->
+        <path class="sail-flutter" d="M254,74 Q282,70 308,76 Q300,104 306,126 Q280,121 252,126 Z" fill="url(#sailLight)" opacity="0.9" />
+        <path class="sail-flutter" d="M256,132 Q292,136 326,152 Q314,178 320,196 Q286,188 254,192 Z" fill="url(#sailRed)" opacity="0.9" />
+
+        <!-- Lambung Kapal (Hull) -->
+        <path d="M92,196 L336,196 L354,180 L344,228 Q225,246 118,232 Q100,218 92,196 Z" fill="url(#hullWood)" stroke="#d4af37" stroke-width="1.5" />
+        <!-- Garis Dek & Jendela Kabin Belakang -->
+        <path d="M104,207 L345,204" stroke="#e6c373" stroke-width="1.5" opacity="0.85" />
+        <g fill="#ffcf70" opacity="0.85">
+          <rect x="292" y="191" width="7" height="6" rx="1" />
+          <rect x="304" y="190" width="7" height="6" rx="1" />
+          <rect x="316" y="189" width="7" height="6" rx="1" />
+          <rect x="328" y="188" width="7" height="6" rx="1" />
+        </g>
+
+        <!-- Buih Ombak di Bawah Lambung Kapal -->
+        <path class="foam-pulse" d="M84,234 Q145,224 210,235 Q285,244 358,228 Q315,248 220,247 Q135,248 84,234 Z" fill="#f5e6c4" opacity="0.55" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- Konten Tengah (Ikon Keris Bersilang, Judul PERANG JAWA, Kutipan, Tombol) -->
+  <div class="relative z-[25] max-w-3xl px-6 text-center">
+    <!-- Ikon Keris & Tombak Bersilang -->
+    <div class="flex justify-center mb-4">
+      <svg viewBox="0 0 120 75" class="w-24 sm:w-28 h-auto drop-shadow-[0_0_12px_rgba(243,210,122,0.5)]">
+        <line x1="18" y1="10" x2="102" y2="65" stroke="#f5dfa0" stroke-width="2.2" stroke-linecap="round" />
+        <line x1="102" y1="10" x2="18" y2="65" stroke="#f5dfa0" stroke-width="2.2" stroke-linecap="round" />
+        <!-- Keris berkelok di tengah -->
+        <path d="M60,8 Q63,16 58,23 Q54,30 61,37 Q65,43 60,50 L60,57" fill="none" stroke="#ffd875" stroke-width="2.6" stroke-linecap="round" />
+        <line x1="51" y1="57" x2="69" y2="57" stroke="#ffd875" stroke-width="2.4" stroke-linecap="round" />
+        <line x1="60" y1="57" x2="60" y2="68" stroke="#ffd875" stroke-width="3.2" stroke-linecap="round" />
+      </svg>
+    </div>
+
+    <p class="font-cinzel text-amber-300/90 tracking-[0.28em] text-[11px] sm:text-xs uppercase mb-2">
+      Arsip Perlawanan Rakyat Nusantara • 1825–1830
+    </p>
+
+    <h1 class="font-decorative text-4xl sm:text-6xl md:text-7xl font-black tracking-wide text-[#f2cf7e] drop-shadow-[0_4px_20px_rgba(0,0,0,0.95)] mb-3">
+      PERANG JAWA
+    </h1>
+
+    <p class="font-serif italic text-amber-200/95 text-sm sm:text-lg mb-3">
+      “SADUMUK BATHUK, SANYARI BUMI DITOHI TEKAN PATI”
+    </p>
+
+    <p class="text-stone-200/90 text-xs sm:text-sm md:text-base max-w-xl mx-auto mb-8 leading-relaxed">
+      Ketika kehormatan leluhur diinjak dan tanah rakyat dirampas, tombak perlawanan menggantikan patok-patok penjajah di tanah Mataram.
+    </p>
+
+    <button
+      type="button"
+      onclick="tutupWelcomeKapal()"
+      class="px-8 py-3.5 bg-gradient-to-r from-[#5e0f0f] via-[#7c1914] to-[#8a4b14] border border-amber-400/90 text-amber-100 font-cinzel text-xs sm:text-sm font-bold tracking-[0.18em] uppercase rounded shadow-[0_0_28px_rgba(212,175,55,0.35)] hover:scale-105 hover:border-amber-200 transition cursor-pointer"
+    >
+      Masuki Medan Sejarah &rarr;
+    </button>
+  </div>
+</div>
+
+<style>
+  /* Gerak kapal melaju pelan + mengayun diterpa ombak */
+  .ship-voyage-wrapper {
+    animation: shipDriftHorizontal 16s ease-in-out infinite alternate;
+  }
+
+  .ship-bobbing {
+    transform-origin: 55% 80%;
+    animation: shipWaveRock 4.4s ease-in-out infinite;
+  }
+
+  .sail-flutter {
+    transform-origin: center top;
+    animation: sailWind 3.2s ease-in-out infinite alternate;
+  }
+
+  .flag-flutter {
+    transform-origin: 215px 40px;
+    animation: flagWave 1.8s ease-in-out infinite alternate;
+  }
+
+  .foam-pulse {
+    animation: foamGlow 3s ease-in-out infinite alternate;
+  }
+
+  .wave-layer {
+    position: absolute;
+    inset: 0;
+    width: 200%;
+    height: 100%;
+    background-repeat: repeat-x;
+    background-size: 50% 100%;
+  }
+
+  .wave-back {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,45 C220,18 420,72 600,45 C780,18 980,72 1200,45 L1200,120 L0,120 Z' fill='%23291309'/%3E%3C/svg%3E");
+    animation: seaRoll 14s linear infinite;
+    opacity: 0.9;
+  }
+
+  .wave-front {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,62 C250,92 470,32 720,62 C950,90 1090,42 1200,62 L1200,120 L0,120 Z' fill='%23110804'/%3E%3C/svg%3E");
+    animation: seaRoll 9s linear infinite reverse;
+  }
+
+  /* Sparkles Emas */
+  .spark-item {
+    position: absolute;
+    bottom: -20px;
+    border-radius: 9999px;
+    background: radial-gradient(circle, #fff8d6 0%, #ffd166 55%, rgba(212, 175, 55, 0) 100%);
+    box-shadow: 0 0 10px #ffd166, 0 0 18px rgba(244, 162, 97, 0.7);
+    pointer-events: none;
+    animation: sparkRise linear infinite, sparkBlink ease-in-out infinite;
+  }
+
+  @keyframes shipDriftHorizontal {
+    0% { transform: translateX(18px); }
+    100% { transform: translateX(-38px); }
+  }
+
+  @keyframes shipWaveRock {
+    0%, 100% { transform: rotate(-2.2deg) translateY(0px); }
+    50% { transform: rotate(2.4deg) translateY(-7px); }
+  }
+
+  @keyframes sailWind {
+    0% { transform: skewX(-1.2deg); }
+    100% { transform: skewX(2deg); }
+  }
+
+  @keyframes flagWave {
+    0% { transform: skewY(-3deg) scaleX(0.96); }
+    100% { transform: skewY(4deg) scaleX(1.03); }
+  }
+
+  @keyframes foamGlow {
+    0% { opacity: 0.35; transform: scaleX(0.97); }
+    100% { opacity: 0.72; transform: scaleX(1.03); }
+  }
+
+  @keyframes seaRoll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  @keyframes sparkRise {
+    0% { transform: translate3d(0, 0, 0) scale(0.7); }
+    100% { transform: translate3d(var(--drift, 20px), -110vh, 0) scale(1.05); }
+  }
+
+  @keyframes sparkBlink {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 0.95; }
+  }
+
+  #intro-screen.welcome-hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const container = document.getElementById('css-sparks-container');
+    if (container) {
+      container.innerHTML = '';
+
+      for (let i = 0; i < 45; i++) {
+        const spark = document.createElement('span');
+        const size = Math.random() * 4.5 + 2.5;
+        spark.className = 'spark-item';
+        spark.style.width = size + 'px';
+        spark.style.height = size + 'px';
+        spark.style.left = Math.random() * 100 + '%';
+        spark.style.setProperty('--drift', ((Math.random() - 0.5) * 60).toFixed(1) + 'px');
+        spark.style.animationDuration = `${Math.random() * 7 + 7}s, ${Math.random() * 1.6 + 1}s`;
+        spark.style.animationDelay = `${-(Math.random() * 10)}s, ${-(Math.random() * 2)}s`;
+        container.appendChild(spark);
+      }
+    }
+  });
+
+  function tutupWelcomeKapal() {
+    const welcomeEl = document.getElementById('intro-screen');
+    if (!welcomeEl) return;
+    welcomeEl.classList.add('welcome-hidden');
+    setTimeout(() => {
+      welcomeEl.style.display = 'none';
+    }, 720);
+  }
+</script>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-[#120c08]/95 border-b border-amber-500/30 backdrop-blur-md">
+    <div class="h-1.5 w-full batik-border"></div>
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="#top" class="font-cinzel font-bold text-amber-400 tracking-wider text-sm sm:text-base flex items-center gap-2">
+        <span class="inline-block w-2.5 h-2.5 rotate-45 bg-amber-400"></span>
+        PERANG DIPONEGORO
+      </a>
+      <nav class="flex flex-wrap items-center gap-3 sm:gap-5 text-xs sm:text-sm font-medium text-stone-300">
+        <a href="#hook-lukisan" class="hover:text-amber-400 transition">Lukisan & Film</a>
+        <a href="#latar-belakang" class="hover:text-amber-400 transition">Latar Belakang</a>
+        <a href="#jalannya-perang" class="hover:text-amber-400 transition">Jalannya Perang</a>
+        <a href="#tokoh-tokoh" class="hover:text-amber-400 transition">Tokoh</a>
+        <a href="#akhir-dampak" class="hover:text-amber-400 transition">Akhir & Dampak</a>
+        <a href="#funfact-penutup" class="hover:text-amber-400 transition">Fun Fact</a>
+        <a href="#kuis" class="px-3 py-1 bg-amber-600/25 border border-amber-400/60 text-amber-300 rounded hover:bg-amber-600/40 transition">Kuis</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main id="top" class="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-16">
+
+    <!-- HERO BANNER -->
+    <section class="relative rounded-xl overflow-hidden border border-amber-500/40 shadow-2xl">
+      <img
+        class="w-full h-72 sm:h-96 object-cover object-center brightness-50"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-[#110c09] via-[#110c09]/55 to-transparent flex flex-col justify-end p-6 sm:p-10 text-center">
+        <span class="font-cinzel text-amber-400 text-xs sm:text-sm tracking-[0.25em] uppercase">Perlawanan Terhadap Kolonialisme Hindia Belanda</span>
+        <h2 class="font-decorative text-2xl sm:text-4xl md:text-5xl font-bold text-amber-100 mt-2">
+          Perang Diponegoro (1825–1830)
+        </h2>
+        <div class="grid grid-cols-3 gap-3 max-w-xl mx-auto mt-6 pt-4 border-t border-amber-500/30 w-full">
+          <div>
+            <p class="font-cinzel text-lg sm:text-2xl font-bold text-amber-400">5 Tahun</p>
+            <p class="text-[11px] sm:text-xs text-stone-300">Perlawanan Sengit</p>
+          </div>
+          <div>
+            <p class="font-cinzel text-lg sm:text-2xl font-bold text-amber-400">15 Pangeran</p>
+            <p class="text-[11px] sm:text-xs text-stone-300">& 41 Bupati Bersatu</p>
+          </div>
+          <div>
+            <p class="font-cinzel text-lg sm:text-2xl font-bold text-amber-400">20 Juta</p>
+            <p class="text-[11px] sm:text-xs text-stone-300">Gulden Kas Belanda Habis</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BAGIAN PROLOG: VIDEO FULL DI ATAS, SEMUANYA DI BAWAH ==================== -->
+<section id="hook-lukisan" class="war-frame rounded-xl p-6 sm:p-8 space-y-6">
+  <!-- 1. VIDEO CUPLIKAN FULL (DI ATAS TANPA TEKS APAPUN DI ATASNYA) -->
+  <div class="w-full">
+    <video id="cuplikan-film" controls class="w-full rounded-lg border border-amber-500/40 bg-black aspect-video block">
+      <source src="video pencurian raden saleh.mp4" type="video/mp4" />
+      Browser kamu tidak mendukung pemutar video HTML5.
+    </video>
+
+    <!-- Tombol cadangan buat nampilin bagian bawah tanpa nunggu video habis -->
+    <div class="mt-2.5 text-right">
+      <button
+        type="button"
+        onclick="tampilkanPembahasanFilm()"
+        class="text-xs text-amber-300/75 hover:text-amber-200 underline cursor-pointer"
+      >
+      </button>
+    </div>
+  </div>
+
+    <!-- ==================== BAGIAN PROLOG: PEMBAHASAN FILM (VIDEO DIHAPUS) ==================== -->
+<section id="hook-lukisan" class="war-frame rounded-xl p-6 sm:p-8 space-y-6">
+  <!-- 2. PEMBAHASAN & FUN FACT FILM -->
+  <div id="after-video-box" class="space-y-6">
+      <h4 class="font-cinzel text-xl sm:text-2xl font-bold text-amber-300">
+        apakah kalian tau cuplikan film diatas??
+      </h4>
+      <p class="text-sm sm:text-base text-stone-200 leading-relaxed">
+        Cuplikan tadi itu dari film Indonesia <strong>Mencuri Raden Saleh</strong> (2022) karya Angga Dwimas Sasongko, yang ceritanya berpusat pada rencana pencurian lukisan bersejarah <strong>“Penangkapan Pangeran Diponegoro”</strong> (1857) karya <strong>Raden Saleh</strong>.
+      </p>
+      <p class="text-sm sm:text-base text-stone-200 leading-relaxed">
+        <strong><i>Fyi</i></strong> selain tembus lebih dari 2,3 juta penonton di bioskop, film ini juga meraih berbagai penghargaan—seperti <strong>Direction Award</strong> di <strong>Jakarta Film Week 2022</strong>, <strong>Film Terfavorit</strong> di <strong>Indonesian Movie Actors Awards 2022</strong>, piala <strong>Festival Film Bandung 2022</strong> lewat Umay Shahab (Pemeran Pembantu Pria Terpuji Film Bioskop), serta <strong>Album Film Scoring Terbaik</strong> di <strong>AMI Awards 2023</strong> lewat Abel Huray. Keren banget ga sih?
+      </p>
+  </div>
+</section>
+
+
+    <!-- ==================== BAGIAN FOTO LUKISAN & PENJELASANNYA ==================== -->
+<section id="foto-lukisan" class="war-frame rounded-xl p-6 sm:p-8 space-y-6">
+  <!-- 1. FOTO LUKISAN DI ATAS -->
+  <div class="bg-black/50 p-3 sm:p-4 rounded-lg border-2 border-amber-600/60 max-w-3xl mx-auto">
+    <!-- Ganti lukisan-diponegoro.jpg sesuai nama file .jpg lokal kamu -->
+    <img
+      src="lukisan.jpg"
+      class="w-full rounded border border-amber-400/30 block"
+    />
+  </div>
+
+  <!-- 2. PENJELASAN TENTANG LUKISANNYA DI BAWAH -->
+    <h4 class="font-cinzel text-xl sm:text-2xl font-bold text-amber-300">
+      kalian tau ga lukisan di atas itu lukisan apa??
+    </h4>
+    <p class="text-sm sm:text-base text-stone-200 leading-relaxed">
+      Nah, seperti apa yang udah kita bahas tadi, lukisan inilah yang menjadi target utama pencurian di film <em>Mencuri Raden Saleh</em> tadi, guys! Judul aslinya adalah <strong>“Penangkapan Pangeran Diponegoro”</strong> (dalam bahasa Belanda berjudul <em>Gevangenname van Prins Diponegoro</em>), yang dilukis oleh maestro seni rupa Indonesia, <strong>Raden Saleh Sjarif Boestaman</strong>, pada tahun <strong>1857</strong>.
+    </p>
+    <p class="text-sm sm:text-base text-stone-200 leading-relaxed">
+      Lukisan cat minyak berukuran besar (112 cm × 178 cm) ini mengabadikan momen bersejarah pada <strong>28 Maret 1830</strong> di Magelang, ketika Letnan Jenderal Hendrik Merkus de Kock menangkap Pangeran Diponegoro lewat tipu muslihat berkedok perundingan damai. Saat ini, lukisan aslinya disimpan dan dirawat sebagai koleksi negara di <strong>Istana Kepresidenan Yogyakarta</strong>.
+    </p>
+  </div>
+</section>
+
+    <!-- ==================== 3. LATAR BELAKANG (SEBAB UMUM & KHUSUS) ==================== -->
+    <section id="latar-belakang" class="war-frame rounded-xl p-6 sm:p-8">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="px-3 py-1 text-xs font-cinzel font-bold uppercase tracking-wider bg-amber-900/50 border border-amber-500/50 text-amber-300 rounded">
+          Bab I • Akar Perlawanan
+        </span>
+        <div class="h-px flex-1 bg-amber-500/30"></div>
+      </div>
+
+      <h3 class="font-cinzel text-2xl sm:text-3xl font-bold text-amber-200 mb-3">
+        Latar Belakang Perang Diponegoro
+      </h3>
+
+      <p class="text-stone-300 leading-relaxed mb-6">
+        Secara garis besar, Perang Diponegoro dilatarbelakangi oleh beberapa penyebab, guys. Penyebabnya ini dibagi menjadi <strong>sebab umum</strong> dan <strong>sebab khusus</strong>. Kita bahas satu per satu, ya.
+      </p>
+
+      <!-- Tombol Tab Sebab Umum & Sebab Khusus -->
+      <div class="flex flex-wrap gap-3 mb-6">
+        <button id="btn-umum" onclick="switchCause('umum')" class="px-5 py-2.5 rounded-lg font-cinzel font-bold text-sm border border-amber-400 bg-amber-600/30 text-amber-200 transition cursor-pointer">
+          1. Sebab Umum
+        </button>
+        <button id="btn-khusus" onclick="switchCause('khusus')" class="px-5 py-2.5 rounded-lg font-cinzel font-bold text-sm border border-stone-600 bg-stone-900/60 text-stone-400 hover:text-amber-200 transition cursor-pointer">
+          2. Sebab Khusus (Pemicu Utama)
+        </button>
+      </div>
+
+      <!-- Konten Sebab Umum -->
+      <div id="content-umum" class="space-y-4 text-stone-200 leading-relaxed bg-black/35 p-5 sm:p-6 rounded-lg border border-amber-500/25">
+        <h4 class="font-cinzel text-xl font-bold text-amber-400">Sebab Umum</h4>
+        <p>
+          <strong>Pertama, wilayah Mataram yang semakin sempit.</strong> Kalau kamu pernah baca-baca tentang Perjanjian Giyanti (1755) dan Perjanjian Salatiga (1757), kamu bakal tahu bahwa dua perjanjian ini yang menjadi titik balik dari pecahnya Kesultanan Mataram Islam. Dalam Perjanjian Giyanti, Kesultanan Mataram Islam dibagi menjadi dua, yaitu Kesultanan Yogyakarta dan Kasunanan Surakarta. Sementara, dalam Perjanjian Salatiga, wilayah Mataram dibagi lagi menjadi Kasunanan Surakarta dan Kadipaten Mangkunegaran. Ditambah, pada tahun 1813, Inggris yang sedang berkuasa saat itu mendirikan Kadipaten Pakualaman.
+        </p>
+        <p>
+          Wilayah Mataram yang semakin kecil ini membuat pengaruh dari Belanda lebih mudah masuk. Belanda mulai ikut campur dalam permasalahan yang terjadi di keraton. Tidak jarang pula, Belanda mencampuri kebijakan raja saat itu. Salah satu kebiasaan buruk Belanda yang suka meminum minuman keras mulai ditiru di kalangan kaum bangsawan, bahkan hingga rakyat biasa. Tentu saja hal ini tidak bisa dibiarkan. Apalagi, Mataram Islam menjunjung nilai-nilai keislaman dalam berkehidupan di masyarakat.
+        </p>
+        <p>
+          <strong>Sebab umum kedua, terjadi konflik di internal istana atau keraton.</strong> Salah satu pemicunya adalah pengangkatan Hamengkubuwono V yang masih kecil sebagai raja, secara gak langsung membawa banyak kepentingan pribadi dari Dewan Perwalian yang dibentuk. Apalagi, terlihat juga nih polarisasi dalam tubuh keraton. Ibaratnya kayak kubu gitu deh guys. Kubu pertama ada Ratu Ibu yang merupakan ibunda dari Hamengkubuwono IV, Ratu Kencono yang merupakan ibunda Hamengkubuwono V, dan Patih Danurejo IV. Kubu kedua adalah Pangeran Diponegoro dan pamannya, Pangeran Mangkubumi.
+        </p>
+        <p>
+          <strong>Sebab umum ketiga, rakyat sangat terbebani dengan pajak yang diterapkan.</strong> Gimana nggak, saat itu rakyat harus membayar <em>pejongket</em> atau pajak pindah rumah, <em>kering aji</em> atau pajak tanah, <em>pajiger</em> atau pajak ternak, sampai <em>pencumpling</em> atau pajak jumlah pintu! Ya masa jumlah pintu ikutan dipajakin!
+        </p>
+      </div>
+
+      <!-- Konten Sebab Khusus -->
+      <div id="content-khusus" class="hidden space-y-4 text-stone-200 leading-relaxed bg-black/35 p-5 sm:p-6 rounded-lg border border-red-500/35">
+        <h4 class="font-cinzel text-xl font-bold text-amber-400">Sebab Khusus (Mei 1825)</h4>
+        <p>
+          Jadi, pada bulan Mei 1825, <strong>Smissaert</strong>, seorang Belanda yang bertugas menjadi residen (semacam bupati) di wilayah Yogyakarta ditugaskan Pemerintah Hindia Belanda untuk membangun jalan raya.
+        </p>
+        <p>
+          Awalnya pembangunan jalan dari Yogyakarta ke Magelang melewati Muntilan. Tapi, rencana malah diubah dan membelokkan jalan tersebut melewati <strong>Tegalrejo</strong>. Ternyata, di salah satu sektor, patok-patok jalan yang dipasang oleh Belanda tepat melintasi <strong>makam leluhur Pangeran Diponegoro</strong> tanpa izin.
+        </p>
+        <p>
+          Ketika Pangeran Diponegoro mengetahui perbuatan ini, amarahnya memuncak dan memerintahkan rakyat untuk mencabut patok-patok tersebut serta menggantinya dengan <strong>tombak</strong> sebagai tanda pernyataan perang. Selain beberapa sebab umum yang sudah dibahas sebelum ini, kesalahan fatal Belanda saat memasang patok jalan di makam leluhur Diponegoro inilah yang menjadi penyebab utama dari pecahnya Perang Diponegoro.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 4. JALANNYA PERANG ==================== -->
+    <section id="jalannya-perang" class="war-frame rounded-xl p-6 sm:p-8">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="px-3 py-1 text-xs font-cinzel font-bold uppercase tracking-wider bg-red-900/60 border border-amber-500/50 text-amber-300 rounded">
+          Bab II • 1825–1830
+        </span>
+        <div class="h-px flex-1 bg-amber-500/30"></div>
+      </div>
+
+      <h3 class="font-cinzel text-2xl sm:text-3xl font-bold text-amber-200 mb-5">
+        Jalannya Perang Diponegoro
+      </h3>
+
+      <div class="space-y-4 text-stone-200 leading-relaxed">
+        <p>
+          Pada <strong>20 Juli 1825</strong>, Belanda mengirim serdadu dari Yogyakarta untuk menangkap Pangeran Diponegoro. Pertempuran pun meletus. Tegalrejo, daerah yang saat itu sedang ditempati Diponegoro dibakar. Perang Diponegoro pun dimulai.
+        </p>
+        <p>
+          Diponegoro pun berhasil melarikan diri. Ia beserta keluarga dan pasukannya menyelamatkan diri hingga ke Kulonprogo, dan terus berpindah sampai akhirnya tiba di <strong>Goa Selarong</strong> yang jaraknya lima kilometer sebelah barat Kota Bantul. Daerah Goa Selarong dijadikan basis utama dari pasukan Diponegoro.
+        </p>
+        <p>
+          Pemberontakan yang dikibarkan Diponegoro tersebar dengan cepat di seluruh Jawa Tengah dan Jawa Timur, guys. Maka dari itu, Perang Diponegoro juga dikenal sebagai <strong>Perang Jawa</strong>. Berdasarkan buku <em>Sejarah Indonesia Modern</em> karya M.C. Ricklefs, <strong>15 pangeran dan 41 bupati</strong> bergabung mendukung perlawanan Diponegoro.
+        </p>
+        <p>
+          Dalam membantu misinya, Diponegoro mengangkat <strong>Kyai Mojo</strong> yang merupakan ulama terkenal di Pulau Jawa sebagai penasihat agama. Diponegoro juga mengangkat <strong>Sentot Ali Basya Prawirodirjo</strong> sebagai panglima dan penasihat militer. Selama perang berlangsung, Diponegoro menggunakan strategi paling terkenal yaitu melaksanakan <strong>perang secara gerilya</strong> atau perang yang dilaksanakan secara sembunyi-sembunyi. Diponegoro juga merekrut banyak tentara dari kalangan petani serta melakukan pendekatan kepada masyarakat Jawa bahwa Diponegoro merupakan <strong>Erucokro atau Ratu Adil</strong> yang akan memberikan kebebasan pada rakyat Jawa.
+        </p>
+        <p>
+          Gak sia-sia guys, karena Pangeran Diponegoro berhasil memenangkan beberapa pertempuran dalam melawan Belanda. Misalnya seperti kemenangan pada tanggal <strong>6 Agustus 1825</strong>, saat daerah Pacitan berhasil direbut oleh pasukan Pangeran Diponegoro, disusul daerah Purwodadi. Belanda juga berhasil dikalahkan dalam pertempuran di Prambanan, Plered, dan Kedu. Kemenangan ini semakin menumbuhkan besarnya dukungan masyarakat Jawa terhadap Diponegoro.
+        </p>
+        <p>
+          Belanda gak tinggal diam dong ya. Pada tahun <strong>1827</strong>, Belanda melakukan strategi dengan membangun berbagai benteng di tanah Jawa sebagai pertahanan. Strategi ini disebut sebagai <strong>siasat Benteng Stelsel</strong>. Di antara benteng-benteng tersebut dibangun jalan yang menjadi penghubung untuk memutus garis komando dan ruang gerak pasukan Diponegoro. Bahkan, Belanda sampai mendatangkan ribuan pasukan dari Sumatra Barat yang awalnya dipersiapkan untuk Perang Padri. Strategi yang dibuat oleh Belanda ini perlahan melemahkan pasukan Diponegoro hingga puncaknya pada tahun 1830.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 5. TOKOH-TOKOH (DENGAN ANIMASI) ==================== -->
+    <section id="tokoh-tokoh" class="war-frame rounded-xl p-6 sm:p-8">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="px-3 py-1 text-xs font-cinzel font-bold uppercase tracking-wider bg-amber-900/50 border border-amber-500/50 text-amber-300 rounded">
+          Bab III • Figur Kunci
+        </span>
+        <div class="h-px flex-1 bg-amber-500/30"></div>
+      </div>
+
+      <h3 class="font-cinzel text-2xl sm:text-3xl font-bold text-amber-200 mb-2">
+        Tokoh-Tokoh dalam Perang Diponegoro
+      </h3>
+      <p class="text-sm text-stone-400 mb-6">
+        Potret berbingkai emas dengan animasi gerak halus (bisa diganti file video animasi AI <code>.mp4</code> di bagian kode).
+      </p>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Tokoh 1 -->
+        <div class="bg-black/45 rounded-lg border border-amber-500/40 overflow-hidden group hover:border-amber-400 transition">
+          <div class="h-64 overflow-hidden relative bg-stone-900">
+            <!-- Jika punya video AI, ganti tag <img> ini dengan <video autoplay loop muted playsinline src="diponegoro.mp4" class="w-full h-full object-cover"></video> -->
+            <img src="pangeran diponegoro.jpg" alt="Pangeran Diponegoro" class="w-full h-full object-cover object-top portrait-animate" />
+            <span class="absolute bottom-2 left-2 px-2.5 py-0.5 text-[11px] font-cinzel bg-red-900/90 text-amber-200 rounded border border-amber-500/40">Pemimpin Perlawanan</span>
+          </div>
+          <div class="p-4">
+            <h4 class="font-cinzel font-bold text-lg text-amber-300">Pangeran Diponegoro</h4>
+            <p class="text-xs text-stone-300 mt-1.5 leading-relaxed">
+              Putra sulung Sultan Hamengkubuwono III yang memimpin Perang Jawa (1825–1830) dengan taktik gerilya dan menyatukan bangsawan, ulama, serta rakyat jelata.
+            </p>
+          </div>
+        </div>
+
+        <!-- Tokoh 2 -->
+        <div class="bg-black/45 rounded-lg border border-amber-500/40 overflow-hidden group hover:border-amber-400 transition">
+          <div class="h-64 overflow-hidden relative bg-stone-900">
+            <img src="Sentot Ali Basya Prawirodirjo.jpg" alt="Sentot Ali Basya Prawirodirjo" class="w-full h-full object-cover object-top portrait-animate" />
+            <span class="absolute bottom-2 left-2 px-2.5 py-0.5 text-[11px] font-cinzel bg-red-900/90 text-amber-200 rounded border border-amber-500/40">Panglima Perang</span>
+          </div>
+          <div class="p-4">
+            <h4 class="font-cinzel font-bold text-lg text-amber-300">Sentot Ali Basya Prawirodirjo</h4>
+            <p class="text-xs text-stone-300 mt-1.5 leading-relaxed">
+              Panglima muda berbakat sekaligus penasihat militer utama Diponegoro yang memimpin pasukan berkuda dan meraih banyak kemenangan di medan tempur.
+            </p>
+          </div>
+        </div>
+
+        <!-- Tokoh 3 -->
+        <div class="bg-black/45 rounded-lg border border-amber-500/40 overflow-hidden group hover:border-amber-400 transition">
+          <div class="h-64 overflow-hidden relative bg-stone-900">
+            <img src="kyai mojo.jpg" alt="Kyai Mojo" class="w-full h-full object-cover object-top portrait-animate" />
+            <span class="absolute bottom-2 left-2 px-2.5 py-0.5 text-[11px] font-cinzel bg-red-900/90 text-amber-200 rounded border border-amber-500/40">Penasihat Agama</span>
+          </div>
+          <div class="p-4">
+            <h4 class="font-cinzel font-bold text-lg text-amber-300">Kyai Mojo</h4>
+            <p class="text-xs text-stone-300 mt-1.5 leading-relaxed">
+              Ulama kharismatik asal Surakarta yang menjadi penasihat spiritual Pangeran Diponegoro dan menggerakkan dukungan kaum santri serta ulama se-Jawa.
+            </p>
+          </div>
+        </div>
+
+        <!-- Tokoh 4 -->
+        <div class="bg-black/45 rounded-lg border border-amber-500/40 overflow-hidden group hover:border-amber-400 transition">
+          <div class="h-64 overflow-hidden relative bg-stone-900">
+            <img src="Nyi Ageng Serang.jpg" alt="Nyi Ageng Serang" class="w-full h-full object-cover object-top portrait-animate" />
+            <span class="absolute bottom-2 left-2 px-2.5 py-0.5 text-[11px] font-cinzel bg-red-900/90 text-amber-200 rounded border border-amber-500/40">Srikandi Perang Jawa</span>
+          </div>
+          <div class="p-4">
+            <h4 class="font-cinzel font-bold text-lg text-amber-300">Nyi Ageng Serang</h4>
+            <p class="text-xs text-stone-300 mt-1.5 leading-relaxed">
+              Pemimpin pasukan perempuan berusia lanjut yang tetap turun memimpin perlawanan gerilya di wilayah Serang, Purwodadi, hingga Yogyakarta.
+            </p>
+          </div>
+        </div>
+
+        <!-- Tokoh 5 -->
+        <div class="bg-black/45 rounded-lg border border-stone-600/70 overflow-hidden group hover:border-amber-400 transition">
+          <div class="h-64 overflow-hidden relative bg-stone-900">
+            <img src="Jenderal Hendrik Merkus de Kock.jpg" alt="Jenderal Hendrik Merkus de Kock" class="w-full h-full object-cover object-top portrait-animate" />
+            <span class="absolute bottom-2 left-2 px-2.5 py-0.5 text-[11px] font-cinzel bg-stone-800 text-stone-200 rounded border border-stone-500">Komandan Belanda</span>
+          </div>
+          <div class="p-4">
+            <h4 class="font-cinzel font-bold text-lg text-stone-200">Jenderal Hendrik Merkus de Kock</h4>
+            <p class="text-xs text-stone-300 mt-1.5 leading-relaxed">
+              Panglima militer Hindia Belanda pencetus taktik <em>Benteng Stelsel</em> yang akhirnya menangkap Diponegoro lewat tipu muslihat perundingan Magelang.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. AKHIR PERANG & DAMPAK PERANG ==================== -->
+    <section id="akhir-dampak" class="grid md:grid-cols-2 gap-6">
+      <!-- Akhir Perang -->
+      <div class="war-frame rounded-xl p-6 sm:p-7">
+        <span class="px-3 py-1 text-xs font-cinzel font-bold uppercase tracking-wider bg-red-900/60 border border-amber-500/50 text-amber-300 rounded">
+          Bab IV • 1830
+        </span>
+        <h3 class="font-cinzel text-2xl font-bold text-amber-200 mt-3 mb-4">
+          Akhir Perang Diponegoro
+        </h3>
+        <div class="space-y-3.5 text-sm sm:text-base text-stone-200 leading-relaxed">
+          <p>
+            Setelah bertahun-tahun berperang dan kehabisan banyak tenaga serta biaya, pihak Belanda mulai sadar kalau menghadapi Pangeran Diponegoro lewat pertempuran terbuka maupun blokade benteng saja nggak cukup. Akhirnya, pada tahun <strong>1830</strong>, Jenderal De Kock mengajak Pangeran Diponegoro untuk berunding di <strong>Magelang</strong> dengan janji damai dan jaminan keamanan.
+          </p>
+          <p>
+            Masalahnya, janji itu cuma jebakan! Saat perundingan berlangsung pada <strong>28 Maret 1830</strong>, Belanda justru ingkar janji dan menangkap Pangeran Diponegoro secara sepihak. Sejak penangkapan inilah perlawanan besar pasukan Diponegoro perlahan meredup dan perang pun berakhir.
+          </p>
+          <p>
+            Pangeran Diponegoro kemudian diasingkan ke Manado, lalu dipindahkan ke <strong>Fort Rotterdam di Makassar</strong>. Ia menghabiskan sisa hidupnya di pengasingan sampai akhirnya wafat pada 8 Januari 1855.
+          </p>
+        </div>
+      </div>
+
+      <!-- Dampak Perang -->
+      <div class="war-frame rounded-xl p-6 sm:p-7">
+        <span class="px-3 py-1 text-xs font-cinzel font-bold uppercase tracking-wider bg-amber-900/50 border border-amber-500/50 text-amber-300 rounded">
+          Bab V • Konsekuensi Sejarah
+        </span>
+        <h3 class="font-cinzel text-2xl font-bold text-amber-200 mt-3 mb-4">
+          Dampak Perang Diponegoro
+        </h3>
+        <div class="space-y-3.5 text-sm sm:text-base text-stone-200 leading-relaxed">
+          <p>
+            Perang lima tahun ini ninggalin jejak yang super besar, baik buat pihak Belanda maupun buat masyarakat di tanah Jawa. Dari sisi Belanda, perang ini bikin kas mereka jebol parah—biaya perangnya mencapai sekitar <strong>20 juta gulden</strong> dan menewaskan sekitar <strong>15.000 tentara kolonial</strong>. Gara-gara keuangan Belanda seret banget setelah perang ini, muncullah kebijakan <strong>Cultuurstelsel (Tanam Paksa)</strong> buat nutup kerugian mereka.
+          </p>
+          <p>
+            Sementara itu, di pihak pribumi, dampaknya juga nggak kalah berat. Lebih dari <strong>200.000 jiwa</strong> rakyat dan prajurit gugur, desa-desa porak-poranda, dan wilayah kekuasaan Keraton Yogyakarta semakin menyempit di bawah kendali Belanda.
+          </p>
+          <p>
+            Meski secara militer perlawanan ini akhirnya terhenti, semangat perlawanan Pangeran Diponegoro tetap membekas kuat sebagai inspirasi perjuangan kemerdekaan Indonesia.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    </div> <!-- penutup #after-video-box -->
+  </section> <!-- <-- TAMBAHKAN INI: penutup #hook-lukisan -->
+
+  <!-- ==================== BAGIAN FOTO LUKISAN & PENJELASANNYA ==================== -->
+  <section id="foto-lukisan" class="war-frame rounded-xl p-6 sm:p-8 space-y-6">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="px-3 py-1 text-xs font-cinzel font-bold uppercase tracking-wider bg-amber-600/30 border border-amber-400 text-amber-200 rounded">
+          Epilog • Rahasia di Balik Lukisan
+        </span>
+        <div class="h-px flex-1 bg-amber-500/30"></div>
+      </div>
+
+      <h3 class="font-cinzel text-2xl sm:text-3xl font-bold text-amber-200 mb-2">
+        Fun Fact yang Bikin Kamu Selalu Ingat Perang Ini
+      </h3>
+      <p class="text-sm text-stone-300 mb-6">
+        Klik angka <strong>1, 2, atau 3</strong> pada lukisan di bawah ini untuk mengungkap pesan tersembunyi Raden Saleh!
+      </p>
+
+      <div class="grid lg:grid-cols-5 gap-6 items-center">
+        <!-- Gambar Lukisan Interaktif -->
+        <div class="lg:col-span-3 relative rounded-lg overflow-hidden border-2 border-amber-500/60 shadow-2xl">
+          <img
+            src="lukisan.jpg"
+            alt="Lukisan Penangkapan Pangeran Diponegoro"
+            class="w-full block"
+          />
+          <!-- Titik Hotspot -->
+          <button onclick="showHotspot(1)" id="spot-1" class="hotspot-dot active" style="top: 44%; left: 48%;" title="Pangeran Diponegoro">1</button>
+          <button onclick="showHotspot(2)" id="spot-2" class="hotspot-dot" style="top: 39%; left: 31%;" title="Perwira Belanda">2</button>
+          <button onclick="showHotspot(3)" id="spot-3" class="hotspot-dot" style="top: 52%; left: 73%;" title="Sosok Raden Saleh">3</button>
+        </div>
+
+        <!-- Penjelasan Hotspot -->
+        <div class="lg:col-span-2 bg-black/50 p-5 rounded-lg border border-amber-500/40 space-y-3">
+          <span id="hotspot-badge" class="inline-block px-2.5 py-0.5 text-xs font-cinzel bg-amber-500/20 text-amber-300 border border-amber-400/40 rounded">
+            Detail #1 • Sang Pemimpin
+          </span>
+          <h4 id="hotspot-title" class="font-cinzel text-xl font-bold text-amber-200">
+            Sikap Tegak & Berwibawa Pangeran Diponegoro
+          </h4>
+          <p id="hotspot-desc" class="text-sm text-stone-300 leading-relaxed">
+            Berbeda dari lukisan versi Belanda (Nicolaas Pieneman) yang menggambarkan Diponegoro tertunduk lesu, Raden Saleh melukis Diponegoro berdiri tegak dengan dagu terangkat dan tangan mengepal—menunjukkan ia ditangkap lewat tipu muslihat, bukan kalah menyerah!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. KUIS INTERAKTIF ==================== -->
+    <section id="kuis" class="war-frame rounded-xl p-6 sm:p-8">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="px-3 py-1 text-xs font-cinzel font-bold uppercase tracking-wider bg-red-900/60 border border-amber-500/50 text-amber-300 rounded">
+          Uji Pemahaman • Kuis Interaktif
+        </span>
+        <div class="h-px flex-1 bg-amber-500/30"></div>
+      </div>
+
+      <h3 class="font-cinzel text-2xl sm:text-3xl font-bold text-amber-200 mb-2">
+        Seberapa Paham Kamu Tentang Perang Diponegoro?
+      </h3>
+      <p class="text-sm text-stone-400 mb-6">
+        Jawab 6 pertanyaan berikut untuk menguji ingatanmu dari awal cerita sampai lukisan Raden Saleh!
+      </p>
+
+      <div id="quiz-container" class="bg-black/45 p-5 sm:p-6 rounded-lg border border-amber-500/30">
+        <div class="flex justify-between items-center text-xs font-cinzel text-amber-400 mb-3">
+          <span id="quiz-progress">Pertanyaan 1 dari 6</span>
+          <span id="quiz-score-live">Skor: 0</span>
+        </div>
+
+        <h4 id="quiz-question" class="text-base sm:text-lg font-semibold text-amber-100 mb-4 leading-snug"></h4>
+
+        <div id="quiz-options" class="space-y-2.5"></div>
+
+        <div id="quiz-feedback" class="hidden mt-4 p-3.5 rounded-lg text-sm leading-relaxed"></div>
+
+        <div class="mt-5 flex justify-end">
+          <button id="quiz-next-btn" onclick="nextQuestion()" class="hidden px-5 py-2.5 bg-amber-600 hover:bg-amber-500 text-stone-950 font-cinzel font-bold text-sm rounded transition cursor-pointer">
+            Pertanyaan Berikutnya →
+          </button>
+        </div>
+      </div>
+
+      <!-- Hasil Akhir Kuis -->
+      <div id="quiz-result" class="hidden bg-black/55 p-6 sm:p-8 rounded-lg border border-amber-400/50 text-center space-y-4">
+        <p class="font-cinzel text-amber-400 text-xs tracking-widest uppercase">Hasil Akhir Uji Sejarah</p>
+        <h4 id="result-title" class="font-decorative text-2xl sm:text-3xl font-bold text-amber-200"></h4>
+        <p id="result-score" class="text-lg font-semibold text-stone-200"></p>
+        <p id="result-desc" class="text-sm text-stone-300 max-w-lg mx-auto"></p>
+        <button onclick="restartQuiz()" class="px-6 py-2.5 bg-red-900 hover:bg-red-800 border border-amber-400 text-amber-100 font-cinzel font-bold text-sm rounded transition cursor-pointer">
+          Ulangi Kuis
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-amber-500/30 bg-[#0d0906] py-6 text-center text-xs text-stone-400 mt-12">
+    <p class="font-cinzel text-amber-400/80">Tugas Sejarah — Perlawanan Rakyat Terhadap Kolonialisme & Imperialisme Eropa</p>
+    <p class="mt-1">Perang Diponegoro (1825–1830) • Tanah Jawa</p>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    /* --- 1. ANIMASI INTRO MEDAN PERANG (CANVAS) --- */
+    const canvas = document.getElementById('intro-canvas');
+    const ctx = canvas ? canvas.getContext('2d') : null;
+    let width = 0, height = 0, embers = [], smokes = [], mouse = { x: -999, y: -999 };
+    let animRunning = Boolean(canvas && ctx);
+    let horseOffset = 0;
+
+    if (animRunning) {
+      const resizeCanvas = () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      };
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+
+      for (let i = 0; i < 65; i++) {
+        embers.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 2.4 + 0.8,
+          vx: (Math.random() - 0.3) * 0.9,
+          vy: -(Math.random() * 1.4 + 0.4),
+          alpha: Math.random() * 0.8 + 0.2
+        });
+      }
+
+      for (let i = 0; i < 12; i++) {
+        smokes.push({
+          x: Math.random() * width,
+          y: height * (0.55 + Math.random() * 0.45),
+          r: Math.random() * 180 + 120,
+          vx: (Math.random() - 0.5) * 0.45
+        });
+      }
+
+      const renderIntro = (time) => {
+        if (!animRunning) return;
+        ctx.clearRect(0, 0, width, height);
+
+        const flash = Math.sin(time * 0.003) * 0.06 + 0.08;
+        const bgGlow = ctx.createRadialGradient(width * 0.5, height * 0.72, 20, width * 0.5, height * 0.72, width * 0.6);
+        bgGlow.addColorStop(0, `rgba(217, 78, 20, ${flash + 0.1})`);
+        bgGlow.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = bgGlow;
+        ctx.fillRect(0, 0, width, height);
+
+        if (mouse.x > 0) {
+          const mGlow = ctx.createRadialGradient(mouse.x, mouse.y, 5, mouse.x, mouse.y, 180);
+          mGlow.addColorStop(0, 'rgba(243, 229, 171, 0.14)');
+          mGlow.addColorStop(1, 'rgba(243, 229, 171, 0)');
+          ctx.fillStyle = mGlow;
+          ctx.fillRect(0, 0, width, height);
+        }
+
+        ctx.fillStyle = '#090604';
+        ctx.beginPath();
+        ctx.moveTo(0, height);
+        ctx.lineTo(0, height * 0.82);
+        ctx.quadraticCurveTo(width * 0.28, height * 0.74, width * 0.55, height * 0.83);
+        ctx.quadraticCurveTo(width * 0.8, height * 0.89, width, height * 0.79);
+        ctx.lineTo(width, height);
+        ctx.closePath();
+        ctx.fill();
+
+        horseOffset = (horseOffset + 0.35) % (width + 200);
+        const hx = horseOffset - 100;
+        const hy = height * 0.8;
+        ctx.save();
+        ctx.translate(hx, hy);
+        ctx.fillStyle = '#140c08';
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 18, 9, -0.1, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillRect(-12, 5, 3, 12);
+        ctx.fillRect(10, 5, 3, 12);
+        ctx.beginPath();
+        ctx.arc(16, -9, 5, 0, Math.PI * 2);
+        ctx.arc(0, -14, 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#3b2416';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(-4, 4);
+        ctx.lineTo(14, -34);
+        ctx.stroke();
+        ctx.restore();
+
+        smokes.forEach((s) => {
+          s.x += s.vx;
+          if (s.x < -s.r) s.x = width + s.r;
+          if (s.x > width + s.r) s.x = -s.r;
+          const sg = ctx.createRadialGradient(s.x, s.y, 10, s.x, s.y, s.r);
+          sg.addColorStop(0, 'rgba(120, 90, 70, 0.08)');
+          sg.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = sg;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        embers.forEach((p) => {
+          p.x += p.vx + Math.sin(time * 0.002 + p.y * 0.02) * 0.3;
+          p.y += p.vy;
+          if (p.y < -10) {
+            p.y = height + 10;
+            p.x = Math.random() * width;
+          }
+          ctx.fillStyle = `rgba(255, 175, 55, ${p.alpha})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        requestAnimationFrame(renderIntro);
+      };
+      requestAnimationFrame(renderIntro);
+    }
+
+    function playWarDrum() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        const audioCtx = new AudioContextClass();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(115, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(34, audioCtx.currentTime + 0.85);
+        gain.gain.setValueAtTime(0.65, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.9);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.9);
+      } catch (e) {}
+    }
+
+    window.enterWeb = function (withSound) {
+      if (withSound) playWarDrum();
+      const intro = document.getElementById('intro-screen');
+      if (!intro) return;
+      intro.classList.add('opened');
+      setTimeout(() => {
+        animRunning = false;
+        intro.style.display = 'none';
+      }, 1300);
+    };
+
+    /* --- 2. TAB SEBAB UMUM & SEBAB KHUSUS --- */
+    window.switchCause = function (type) {
+      const umum = document.getElementById('content-umum');
+      const khusus = document.getElementById('content-khusus');
+      const btnUmum = document.getElementById('btn-umum');
+      const btnKhusus = document.getElementById('btn-khusus');
+      if (!umum || !khusus || !btnUmum || !btnKhusus) return;
+
+      if (type === 'umum') {
+        umum.classList.remove('hidden');
+        khusus.classList.add('hidden');
+        btnUmum.className = 'px-5 py-2.5 rounded-lg font-cinzel font-bold text-sm border border-amber-400 bg-amber-600/30 text-amber-200 transition cursor-pointer';
+        btnKhusus.className = 'px-5 py-2.5 rounded-lg font-cinzel font-bold text-sm border border-stone-600 bg-stone-900/60 text-stone-400 hover:text-amber-200 transition cursor-pointer';
+      } else {
+        khusus.classList.remove('hidden');
+        umum.classList.add('hidden');
+        btnKhusus.className = 'px-5 py-2.5 rounded-lg font-cinzel font-bold text-sm border border-amber-400 bg-red-900/50 text-amber-200 transition cursor-pointer';
+        btnUmum.className = 'px-5 py-2.5 rounded-lg font-cinzel font-bold text-sm border border-stone-600 bg-stone-900/60 text-stone-400 hover:text-amber-200 transition cursor-pointer';
+      }
+    };
+
+    /* --- 3. HOTSPOT LUKISAN RADEN SALEH --- */
+    const hotspotData = {
+      1: {
+        badge: 'DETAIL #1 • SANG PEMIMPIN',
+        title: 'SIKAP TEGAK & BERWIBAWA PANGERAN DIPONEGORO',
+        desc: 'Berbeda dari lukisan versi Belanda (Nicolaas Pieneman) yang menggambarkan Diponegoro tertunduk lesu, Raden Saleh melukis Diponegoro berdiri tegak dengan dagu terangkat dan tangan mengepal—menunjukkan ia ditangkap lewat tipu muslihat, bukan kalah menyerah!'
+      },
+      2: {
+        badge: 'DETAIL #2 • SINDIRAN VISUAL',
+        title: 'PROPORSI KEPALA PERWIRA BELANDA YANG BESAR',
+        desc: 'Kalau diperhatikan teliti, Raden Saleh menggambar beberapa tokoh Belanda dengan proporsi kepala yang agak besar dibanding badannya—sering dibaca sebagai sindiran halus terhadap sikap angkuh dan serakah penjajah.'
+      },
+      3: {
+        badge: 'DETAIL #3 • KEHADIRAN SANG PELUKIS',
+        title: 'SOSOK RADEN SALEH DI KERUMUNAN',
+        desc: 'Raden Saleh ikut menyelipkan dirinya di antara orang-orang yang menyaksikan peristiwa itu sebagai bentuk empati dan kesaksian sejarah dari sudut pandang anak bangsa.'
+      }
+    };
+
+    window.showHotspot = function (id) {
+      const data = hotspotData[id];
+      if (!data) return;
+
+      document.querySelectorAll('.hotspot-dot').forEach((dot) => {
+        dot.classList.remove('active');
+        dot.style.transform = '';
+      });
+
+      const activeDot = document.getElementById('spot-' + id);
+      if (activeDot) {
+        activeDot.classList.add('active');
+        activeDot.style.transform = 'scale(1.15)';
+      }
+
+      const badgeEl = document.getElementById('hotspot-badge');
+      const titleEl = document.getElementById('hotspot-title');
+      const descEl = document.getElementById('hotspot-desc');
+
+      if (badgeEl) badgeEl.textContent = data.badge;
+      if (titleEl) titleEl.textContent = data.title;
+      if (descEl) descEl.textContent = data.desc;
+    };
+
+    /* --- 4. KUIS INTERAKTIF --- */
+    const quizQuestions = [
+      {
+        q: 'Apa sebab khusus yang memicu meletusnya Perang Diponegoro pada Mei 1825?',
+        options: [
+          'Penghapusan pajak tanah di wilayah Surakarta',
+          'Pemasangan patok jalan Belanda melintasi makam leluhur Pangeran Diponegoro di Tegalrejo',
+          'Penangkapan Kyai Mojo di Goa Selarong',
+          'Berdirinya Kadipaten Pakualaman oleh Inggris'
+        ],
+        answer: 1,
+        explanation: 'Residen Smissaert membelokkan proyek jalan Yogyakarta–Magelang melewati Tegalrejo hingga melintasi makam leluhur Diponegoro tanpa izin.'
+      },
+      {
+        q: 'Daerah mana yang dijadikan basis utama pasukan Pangeran Diponegoro setelah Tegalrejo dibakar?',
+        options: [
+          'Benteng Vredeburg',
+          'Goa Selarong',
+          'Keraton Surakarta',
+          'Fort Rotterdam'
+        ],
+        answer: 1,
+        explanation: 'Setelah Tegalrejo diserang pada 20 Juli 1825, Diponegoro memindahkan basis perlawanannya ke Goa Selarong (sebelah barat Bantul).'
+      },
+      {
+        q: 'Siapakah ulama kharismatik yang diangkat Diponegoro sebagai penasihat agama dalam Perang Jawa?',
+        options: [
+          'Sentot Ali Basya Prawirodirjo',
+          'Pangeran Mangkubumi',
+          'Kyai Mojo',
+          'Patih Danurejo IV'
+        ],
+        answer: 2,
+        explanation: 'Kyai Mojo menjadi penasihat agama, sedangkan Sentot Ali Basya Prawirodirjo bertindak sebagai panglima dan penasihat militer.'
+      },
+      {
+        q: 'Strategi apa yang diterapkan Jenderal De Kock sejak tahun 1827 untuk mempersempit ruang gerak pasukan gerilya Diponegoro?',
+        options: [
+          'Cultuurstelsel',
+          'Benteng Stelsel',
+          'Perjanjian Giyanti',
+          'Politik Etis'
+        ],
+        answer: 1,
+        explanation: 'Benteng Stelsel dilakukan dengan membangun benteng-benteng yang saling terhubung jalan untuk memutus komunikasi dan gerak pasukan Diponegoro.'
+      },
+      {
+        q: 'Kebijakan ekonomi kolonial apa yang diberlakukan Belanda setelah kas negaranya terkuras akibat Perang Diponegoro?',
+        options: [
+          'Sewa Tanah (Landrent)',
+          'Cultuurstelsel (Tanam Paksa)',
+          'Ekstirpasi',
+          'Pelayaran Hongi'
+        ],
+        answer: 1,
+        explanation: 'Biaya perang sekitar 20 juta gulden membuat kas Belanda kosong sehingga pemerintah kolonial menerapkan Tanam Paksa (Cultuurstelsel).'
+      },
+      {
+        q: 'Apa pesan tersembunyi dalam lukisan “Penangkapan Pangeran Diponegoro” karya Raden Saleh yang juga menginspirasi film Mencuri Raden Saleh?',
+        options: [
+          'Menggambarkan Diponegoro berlutut meminta ampun kepada Belanda',
+          'Menunjukkan Diponegoro tetap berdiri tegak berwibawa dan menyindir proporsi kepala pejabat Belanda',
+          'Lukisan tersebut dibuat langsung oleh Jenderal De Kock',
+          'Menggambarkan pertempuran laut di Selat Sunda'
+        ],
+        answer: 1,
+        explanation: 'Raden Saleh melukis Diponegoro berdiri tegak penuh martabat untuk membantah lukisan versi Belanda (Nicolaas Pieneman).'
+      }
+    ];
+
+    let currentIdx = 0;
+    let score = 0;
+    let answered = false;
+
+    function loadQuestion() {
+      answered = false;
+      const item = quizQuestions[currentIdx];
+      const progressEl = document.getElementById('quiz-progress');
+      const scoreLiveEl = document.getElementById('quiz-score-live');
+      const questionEl = document.getElementById('quiz-question');
+      const feedbackEl = document.getElementById('quiz-feedback');
+      const nextBtn = document.getElementById('quiz-next-btn');
+      const optionsBox = document.getElementById('quiz-options');
+
+      if (!questionEl || !optionsBox) return;
+
+      if (progressEl) progressEl.textContent = `Pertanyaan ${currentIdx + 1} dari ${quizQuestions.length}`;
+      if (scoreLiveEl) scoreLiveEl.textContent = `Skor: ${score}`;
+      questionEl.textContent = item.q;
+      if (feedbackEl) feedbackEl.classList.add('hidden');
+      if (nextBtn) nextBtn.classList.add('hidden');
+
+      optionsBox.innerHTML = '';
+      item.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full text-left p-3.5 rounded-lg border border-stone-700 bg-stone-900/75 hover:border-amber-400 text-sm text-stone-200 transition cursor-pointer';
+        btn.textContent = `${String.fromCharCode(65 + i)}. ${opt}`;
+        btn.addEventListener('click', () => selectAnswer(i, btn));
+        optionsBox.appendChild(btn);
+      });
+    }
+
+    function selectAnswer(selectedIndex, btnEl) {
+      if (answered) return;
+      answered = true;
+      const item = quizQuestions[currentIdx];
+      const optionsBox = document.getElementById('quiz-options');
+      const feedback = document.getElementById('quiz-feedback');
+      const nextBtn = document.getElementById('quiz-next-btn');
+      if (!optionsBox || !feedback) return;
+
+      const allBtns = optionsBox.children;
+
+      if (selectedIndex === item.answer) {
+        score++;
+        btnEl.classList.add('border-emerald-400', 'bg-emerald-950/60', 'text-emerald-200');
+        feedback.className = 'mt-4 p-3.5 rounded-lg text-sm leading-relaxed bg-emerald-950/50 border border-emerald-500/50 text-emerald-200';
+        feedback.innerHTML = `<strong>Benar!</strong> ${item.explanation}`;
+      } else {
+        btnEl.classList.add('border-red-400', 'bg-red-950/60', 'text-red-200');
+        if (allBtns[item.answer]) {
+          allBtns[item.answer].classList.add('border-emerald-400', 'bg-emerald-950/50', 'text-emerald-200');
+        }
+        feedback.className = 'mt-4 p-3.5 rounded-lg text-sm leading-relaxed bg-red-950/50 border border-red-500/50 text-red-200';
+        feedback.innerHTML = `<strong>Kurang tepat.</strong> ${item.explanation}`;
+      }
+
+      const scoreLiveEl = document.getElementById('quiz-score-live');
+      if (scoreLiveEl) scoreLiveEl.textContent = `Skor: ${score}`;
+      feedback.classList.remove('hidden');
+
+      if (nextBtn) {
+        nextBtn.classList.remove('hidden');
+        nextBtn.textContent =
+          currentIdx === quizQuestions.length - 1 ? 'Lihat Hasil Akhir' : 'Pertanyaan Berikutnya →';
+      }
+    }
+
+    window.nextQuestion = function () {
+      currentIdx++;
+      if (currentIdx < quizQuestions.length) {
+        loadQuestion();
+      } else {
+        const container = document.getElementById('quiz-container');
+        const resBox = document.getElementById('quiz-result');
+        if (container) container.classList.add('hidden');
+        if (!resBox) return;
+
+        resBox.classList.remove('hidden');
+        const resScore = document.getElementById('result-score');
+        const resTitle = document.getElementById('result-title');
+        const resDesc = document.getElementById('result-desc');
+
+        if (resScore) resScore.textContent = `Skor Kamu: ${score} / ${quizQuestions.length}`;
+
+        if (score >= 5) {
+          if (resTitle) resTitle.textContent = 'Panglima Perang Jawa!';
+          if (resDesc) resDesc.textContent = 'Luar biasa! Kamu menguasai sejarah Perang Diponegoro sekaligus pesan rahasia di balik lukisan Raden Saleh.';
+        } else if (score >= 3) {
+          if (resTitle) resTitle.textContent = 'Pejuang Tanah Mataram!';
+          if (resDesc) resDesc.textContent = 'Bagus! Sebagian besar materi sudah kamu pahami, coba baca ulang detail lukisan atau strategi perang untuk skor sempurna.';
+        } else {
+          if (resTitle) resTitle.textContent = 'Penjelajah Sejarah Pemula';
+          if (resDesc) resDesc.textContent = 'Yuk baca kembali kisah perlawanan Pangeran Diponegoro di atas lalu coba tantang kuisnya lagi!';
+        }
+      }
+    };
+
+    window.restartQuiz = function () {
+      currentIdx = 0;
+      score = 0;
+      const resBox = document.getElementById('quiz-result');
+      const container = document.getElementById('quiz-container');
+      if (resBox) resBox.classList.add('hidden');
+      if (container) container.classList.remove('hidden');
+      loadQuestion();
+    };
+
+    loadQuestion();
+    window.showHotspot(1);
+  });
+</script>
